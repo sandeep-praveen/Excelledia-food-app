@@ -1,0 +1,106 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">{{ translate('cart.title') }}</h2>
+
+            @if (cart$ | async; as cart) {
+            <!-- Empty Cart -->
+            @if (cart.items.length === 0) {
+            <div class="text-center py-5">
+                <h4 class="text-muted mb-3">{{ translate('cart.empty') }}</h4>
+                <a routerLink="/home" class="btn btn-primary">{{ translate('navigation.start_shopping') }}</a>
+            </div>
+            } @else {
+            <!-- Cart Items -->
+            <div>
+                @for (item of cart.items; track item.dish.id; let i = $index) {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center mb-3 mb-md-0">
+                                <img [src]="item.dish.image" [alt]="item.dish.name"
+                                    class="img-fluid rounded cart-item-image">
+                            </div>
+
+                            <div class="col-md-4">
+                                <h6 class="fw-bold">{{ item.dish.name }}</h6>
+                                <small class="text-muted d-block">{{ item.dish.description }}</small>
+
+                                <!-- Selected Addons -->
+                                @if (item.selectedAddons.length > 0) {
+                                <div class="mt-2">
+                                    <small class="text-info">{{ translate('cart.addons') }}</small>
+                                    <ul class="list-unstyled mb-0">
+                                        @for (addon of item.selectedAddons; track addon.id) {
+                                        <li class="small text-muted">
+                                            • {{ addon.name }} (+${{ addon.price }})
+                                        </li>
+                                        }
+                                    </ul>
+                                </div>
+                                }
+                            </div>
+
+                            <div class="col-md-2 text-center">
+                                <span class="fw-bold text-primary">${{ item.dish.price }}</span>
+                                @if (item.selectedAddons.length > 0) {
+                                <small class="d-block text-muted">
+                                    +${{ getAddonTotal(item) }} addons
+                                </small>
+                                }
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <button class="btn btn-outline-secondary btn-sm"
+                                        (click)="updateQuantity(i, item.quantity - 1)">
+                                        -
+                                    </button>
+                                    <span class="mx-3 fw-bold">{{ item.quantity }}</span>
+                                    <button class="btn btn-outline-secondary btn-sm"
+                                        (click)="updateQuantity(i, item.quantity + 1)">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 text-end">
+                                <div class="fw-bold text-success mb-2">${{ item.totalPrice.toFixed(2) }}</div>
+                                <button class="btn btn-outline-danger btn-sm" (click)="removeItem(i)">
+                                    {{ translate('cart.remove') }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+
+                <!-- Cart Summary -->
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <button class="btn btn-outline-secondary me-2" (click)="clearCart()">
+                                    {{ translate('cart.clear_cart') }}
+                                </button>
+                                <a routerLink="/home" class="btn btn-outline-primary">
+                                    {{ translate('navigation.continue_shopping') }}
+                                </a>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <h5>{{ translate('cart.total') }}:
+                                    <span class="text-success">${{ cart.totalPrice.toFixed(2) }}</span>
+                                </h5>
+                                <button class="btn btn-success btn-lg" (click)="checkOut()">
+                                    {{ translate('cart.checkout') }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            }
+        </div>
+    </div>
+</div>

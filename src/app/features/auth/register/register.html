@@ -1,0 +1,94 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="row w-100">
+    <div class="col-12 col-md-6 col-lg-4 mx-auto">
+      <div class="card shadow-lg">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h2 class="text-primary fw-bold">{{ translate('app.title') }}</h2>
+            <h4 class="text-muted">{{ translate('auth.register') }}</h4>
+          </div>
+
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.username') }}</label>
+              <input 
+                type="text" 
+                class="form-control"
+                formControlName="username"
+                [class.is-invalid]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+              @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+                <div class="invalid-feedback">
+                  {{ translate('auth.username_required') }}
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.email') }}</label>
+              <input 
+                type="email" 
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                <div class="invalid-feedback">
+                  {{ translate('auth.email_invalid') }}
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.password') }}</label>
+              <input 
+                type="password" 
+                class="form-control"
+                formControlName="password"
+                [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                <div class="invalid-feedback">
+                  {{ translate('auth.password_min') }}
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.confirm_password') }}</label>
+              <input 
+                type="password" 
+                class="form-control"
+                formControlName="confirmPassword"
+                [class.is-invalid]="(registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched) || registerForm.errors?.['passwordMismatch']">
+              @if (registerForm.errors?.['passwordMismatch']) {
+                <div class="invalid-feedback">
+                  {{ translate('auth.passwords_mismatch') }}
+                </div>
+              }
+            </div>
+
+            @if (error) {
+              <div class="alert alert-danger">
+                {{ error }}
+              </div>
+            }
+
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100 mb-3"
+              [disabled]="loading || registerForm.invalid">
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              {{ translate('auth.register') }}
+            </button>
+
+            <div class="text-center">
+              <p class="mb-0">{{ translate('auth.have_account') }}
+                <a routerLink="/auth/login" class="text-primary">{{ translate('auth.login') }}</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

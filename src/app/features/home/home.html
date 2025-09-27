@@ -1,0 +1,113 @@
+@if (!loading) {
+<div class="container-fluid">
+    <!-- Filter Controls -->
+    <div class="row sticky-top bg-white py-3 shadow-sm">
+        <div class="col-12">
+            <div class="d-flex justify-content-center">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn" [class.btn-primary]="dishFilter === 'all'"
+                        [class.btn-outline-primary]="dishFilter !== 'all'" (click)="setDishFilter('all')">
+                        {{ translate('dishes.all') }}
+                    </button>
+                    <button type="button" class="btn" [class.btn-success]="dishFilter === 'veg'"
+                        [class.btn-outline-success]="dishFilter !== 'veg'" (click)="setDishFilter('veg')">
+                        🥗 {{ translate('dishes.veg') }}
+                    </button>
+                    <button type="button" class="btn" [class.btn-danger]="dishFilter === 'nonveg'"
+                        [class.btn-outline-danger]="dishFilter !== 'nonveg'" (click)="setDishFilter('nonveg')">
+                        🍖 {{ translate('dishes.nonveg') }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Tabs -->
+    @if (filteredCategories.length > 0) {
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex overflow-auto py-3 category-tabs">
+                @for (category of filteredCategories; track category.id; let i = $index) {
+                <button class="btn btn-outline-primary me-2 flex-shrink-0" [class.active]="activeCategory === i"
+                    (click)="selectCategory(i)">
+                    {{ category.name }}
+                </button>
+                }
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Dishes Grid -->
+    @if (filteredCategories[activeCategory]) {
+    <div class="row">
+        @for (dish of filteredCategories[activeCategory].dishes; track dish.id) {
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm dish-card">
+                <img [src]="dish.image" [alt]="dish.name" class="card-img-top dish-image" loading="lazy">
+
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="card-title fw-bold">{{ dish.name }}</h6>
+                        @if (dish.isVegetarian) {
+                        <span class="badge bg-success">🥗</span>
+                        } @else {
+                        <span class="badge bg-danger">🍖</span>
+                        }
+                    </div>
+
+                    <p class="card-text text-muted small">{{ dish.description }}</p>
+
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold text-primary">${{ dish.price }}</span>
+                            @if (dish.calories) {
+                            <small class="text-muted">{{ dish.calories }} {{ translate('dishes.calories') }}</small>
+                            }
+                        </div>
+
+                        @if (hasCustomizations(dish)) {
+                        <small class="text-info d-block mb-2">
+                            {{ translate('dishes.customizations_available') }}
+                        </small>
+                        }
+
+                        <!-- Quantity Controls -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" (click)="updateQuantity(dish.id, -1)"
+                                    [disabled]="getDishQuantity(dish.id) === 0">
+                                    -
+                                </button>
+                                <span class="btn btn-outline-secondary disabled">
+                                    {{ getDishQuantity(dish.id) }}
+                                </span>
+                                <button class="btn btn-outline-secondary" (click)="updateQuantity(dish.id, 1)">
+                                    +
+                                </button>
+                            </div>
+
+                            <button class="btn btn-primary btn-sm" (click)="addToCart(dish)"
+                                [disabled]="getDishQuantity(dish.id) === 0">
+                                {{ translate('dishes.add_to_cart') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+
+    <!-- Empty State -->
+    @if (!loading && filteredCategories.length === 0) {
+    <div class="text-center py-5">
+        <h4 class="text-muted">{{ translate('dishes.no_dishes') }}</h4>
+    </div>
+    }
+</div>
+} @else {
+<!-- Loading State -->
+<app-loading></app-loading>
+}

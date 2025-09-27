@@ -1,0 +1,41 @@
+.category-tabs {
+  border-bottom: 1px solid #dee2e6;
+  
+  .btn {
+    white-space: nowrap;
+    
+    &.active {
+      background-color: var(--bs-primary);
+      color: white;
+      border-color: var(--bs-primary);
+    }
+  }
+}
+
+.dish-card {
+  transition: transform 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12) !important;
+  }
+}
+
+.dish-image {
+  height: 200px;
+  object-fit: cover;
+}
+
+.btn-group-sm .btn {
+  min-width: 35px;
+}
+
+// RTL Support
+[dir="rtl"] {
+  .category-tabs {
+    .btn {
+      margin-left: 0.5rem;
+      margin-right: 0;
+    }
+  }
+}

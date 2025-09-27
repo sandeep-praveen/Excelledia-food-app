@@ -1,0 +1,56 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="row w-100">
+    <div class="col-12 col-md-6 col-lg-4 mx-auto">
+      <div class="card shadow-lg">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h2 class="text-primary fw-bold">{{ translate('app.title') }}</h2>
+            <h4 class="text-muted">{{ translate('auth.login') }}</h4>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.username') }}</label>
+              <input 
+                type="text" 
+                class="form-control"
+                formControlName="username"
+                [class.is-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">{{ translate('auth.password') }}</label>
+              <input 
+                type="password" 
+                class="form-control"
+                formControlName="password"
+                [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            </div>
+
+            @if (error) {
+              <div class="alert alert-danger">
+                {{ error }}
+              </div>
+            }
+
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100 mb-3"
+              [disabled]="loading || loginForm.invalid">
+              @if (loading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              {{ translate('auth.login') }}
+            </button>
+
+            <div class="text-center">
+              <p class="mb-0">{{ translate('auth.no_account') }}
+                <a routerLink="/auth/register" class="text-primary">{{ translate('auth.register') }}</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/home">
+      {{ translate('app.brand') }}
+    </a>
+
+    <div class="d-flex align-items-center">
+      <!-- Language Toggle -->
+      <button 
+        class="btn btn-outline-light btn-sm me-3" 
+        (click)="toggleLanguage()"
+        type="button">
+        @if ((currentLanguage$ | async) === 'en') {
+          العربية
+        } @else {
+          English
+        }
+      </button>
+
+      <!-- Cart Button -->
+      @if (isAuthenticated) {
+        <button 
+          class="btn btn-outline-light me-3 position-relative" 
+          (click)="navigateToCart()"
+          type="button">
+          {{ translate('navigation.cart') }}
+          @if ((cart$ | async)?.totalItems! > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ (cart$ | async)?.totalItems }}
+            </span>
+          }
+        </button>
+      }
+
+      <!-- Logout -->
+      @if (isAuthenticated) {
+        <button 
+          class="btn btn-outline-light btn-sm" 
+          (click)="logout()"
+          type="button">
+          {{ translate('navigation.logout') }}
+        </button>
+      }
+    </div>
+  </div>
+</nav>

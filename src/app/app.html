@@ -1,0 +1,6 @@
+@if (isAuthenticated) {
+  <app-header></app-header>
+}
+<main [class.with-header]="isAuthenticated">
+  <router-outlet></router-outlet>
+</main>

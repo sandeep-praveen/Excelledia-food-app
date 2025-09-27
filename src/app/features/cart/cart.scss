@@ -1,0 +1,21 @@
+.cart-item-image {
+  max-height: 80px;
+  width: 80px;
+  object-fit: cover;
+}
+
+.btn-sm {
+  min-width: 32px;
+}
+
+// RTL Support
+[dir="rtl"] {
+  .text-end {
+    text-align: left !important;
+  }
+  
+  .me-2 {
+    margin-right: 0 !important;
+    margin-left: 0.5rem !important;
+  }
+}

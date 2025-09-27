@@ -1,0 +1,8 @@
+main {
+  min-height: 100vh;
+  
+  &.with-header {
+    padding-top: 0;
+    min-height: calc(100vh - 56px);
+  }
+}
